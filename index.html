@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <title>القيادة العدوانية – نفس الطريق، تفسيرات مختلفة</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    :root {
+      --bg: #f5f5f5;
+      --card-bg: #ffffff;
+      --border-subtle: #e5e7eb;
+      --primary: #2563eb;
+      --primary-soft: #eff6ff;
+      --success: #16a34a;
+      --success-soft: #ecfdf3;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --text-main: #111827;
+      --text-muted: #6b7280;
+      --radius-lg: 14px;
+      --radius-pill: 999px;
+      --shadow-soft: 0 4px 18px rgba(0, 0, 0, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      margin: 0;
+      padding: 1.5rem;
+      background: var(--bg);
+      color: var(--text-main);
+      text-align: right;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      background: #ffffff;
+      padding: 1.5rem;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-soft);
+    }
+
+    h1 {
+      font-size: 1.5rem;
+      margin: 0 0 0.25rem;
+    }
+
+    .intro {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin: 0 0 1rem;
+    }
+
+    .scenario-box {
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background: #f9fafb;
+      padding: 0.75rem 0.9rem;
+      margin-bottom: 0.9rem;
+      font-size: 0.9rem;
+    }
+
+    .scenario-title {
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      flex-direction: row-reverse;
+    }
+
+    .scenario-title span.emoji {
+      font-size: 1.2rem;
+    }
+
+    .scenario-note {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 0.35rem;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.3fr);
+      gap: 1rem;
+      align-items: flex-start;
+    }
+
+    .panel {
+      background: #f9fafb;
+      border-radius: 12px;
+      border: 1px solid var(--border-subtle);
+      padding: 0.75rem;
+      min-height: 200px;
+    }
+
+    .panel-title {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.95rem;
+      margin-bottom: 0.4rem;
+      font-weight: 600;
+      color: #111827;
+      flex-direction: row-reverse;
+    }
+
+    .panel-title span.emoji {
+      font-size: 1.2rem;
+    }
+
+    .panel-subtitle {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.5rem;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: 10px;
+      padding: 0.5rem 0.6rem;
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+      display: flex;
+      gap: 0.5rem;
+      cursor: grab;
+      align-items: flex-start;
+      font-size: 0.9rem;
+      flex-direction: row-reverse;
+    }
+
+    .card.dragging {
+      opacity: 0.75;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14);
+    }
+
+    .card-icon {
+      font-size: 1.1rem;
+      padding-top: 0.1rem;
+    }
+
+    .card-text {
+      flex: 1;
+    }
+
+    .person-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem;
+    }
+
+    .person {
+      background: #fff;
+      border-radius: 12px;
+      border: 1px solid var(--border-subtle);
+      padding: 0.6rem 0.6rem 0.5rem;
+      min-height: 120px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .person-header {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      margin-bottom: 0.3rem;
+      flex-direction: row-reverse;
+    }
+
+    .person-icon {
+      font-size: 1.3rem;
+    }
+
+    .person-name {
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .person-desc {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 0.4rem;
+    }
+
+    .person-dropzone {
+      flex: 1;
+      border-radius: 10px;
+      border: 1px dashed #d1d5db;
+      padding: 0.3rem;
+      min-height: 60px;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .person-dropzone.over {
+      background: #eff6ff;
+      border-color: var(--primary);
+    }
+
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.9rem;
+      margin-bottom: 0.4rem;
+      flex-direction: row-reverse;
+    }
+
+    button {
+      border: none;
+      padding: 0.5rem 0.9rem;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    button.primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    button.secondary {
+      background: #e5e7eb;
+      color: #111827;
+    }
+
+    .result {
+      font-size: 0.9rem;
+      color: var(--text-main);
+      margin-top: 0.3rem;
+    }
+
+    .card.correct {
+      border-color: var(--success);
+      background: var(--success-soft);
+    }
+
+    .card.incorrect {
+      border-color: var(--danger);
+      background: var(--danger-soft);
+    }
+
+    .hint {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 0.3rem;
+    }
+
+    @media (max-width: 900px) {
+      .layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>القيادة العدوانية – نفس الطريق، تفسيرات مختلفة</h1>
+    <p class="intro">
+      اسحب كل بطاقة تفسير وضعها فوق الشخص الذي من المرجّح أن يرى الموقف بهذه الطريقة.
+      ثم اضغط على <strong>تحقّق من الإجابات</strong> للمقارنة مع حالة مطابقة ممكنة.
+    </p>
+
+    <div class="scenario-box">
+      <div class="scenario-title">
+        <span class="emoji">🚗</span>
+        <span>السيناريو</span>
+      </div>
+      <div>
+        أنت تمشي على جانب طريق مزدحم. شاحنة صغيرة ذات نوافذ داكنة تتحرّك بسرعة وسط الزحام:
+        تزيد السرعة، وتقطع الطريق على سائقين آخرين دون إشارة، وتطلق زموراً بصوت عالٍ،
+        والسائق يلوّح بحركات غاضبة من النافذة قبل أن ينطلق بسرعة كبيرة.
+      </div>
+      <div class="scenario-note">
+        أشخاص من خلفيات وتجارب وثقافات مختلفة قد يفسّرون هذا السلوك نفسه بطرق متباينة جداً.
+      </div>
+    </div>
+
+    <div class="layout">
+      <!-- Left: interpretations -->
+      <section class="panel" aria-label="تفسيرات يجب تصنيفها">
+        <div class="panel-title">
+          <span class="emoji">🧩</span>
+          <span>بطاقات التفسير</span>
+        </div>
+        <p class="panel-subtitle">
+          اسحب كل بطاقة إلى الشخص الذي تعتقد أنه سيفسّر القيادة بهذه الطريقة.
+        </p>
+        <div id="start-zone" class="cards-grid" aria-label="تفسيرات غير مصنّفة">
+          <!-- Cards injected by JS -->
+        </div>
+      </section>
+
+      <!-- Right: personas -->
+      <section class="panel" aria-label="أشخاص بتجارب مختلفة">
+        <div class="panel-title">
+          <span class="emoji">👥</span>
+          <span>وجوه مختلفة</span>
+        </div>
+        <p class="panel-subtitle">
+          نفس السلوك، لكن التجارب الحياتية والمعايير الثقافية تختلف.
+        </p>
+        <div class="person-grid" id="person-grid">
+          <!-- Personas injected by JS -->
+        </div>
+      </section>
+    </div>
+
+    <div class="buttons">
+      <button class="primary" id="check-btn">تحقّق من الإجابات</button>
+      <button class="secondary" id="reset-btn">إعادة الترتيب</button>
+      <button class="secondary" id="show-btn">إظهار حالة مطابقة ممكنة</button>
+    </div>
+
+    <div class="result" id="result"></div>
+    <div class="hint">
+      هذه اللعبة تعرض طريقة واحدة ممكنة لمطابقة التفسيرات مع الأشخاص. في الواقع، قد تتداخل
+      ردود فعل الناس أو تختلف لعدة أسباب. الفكرة الأساسية: الثقافة والسياق يشكّلان فهمنا لـ"القيادة العدوانية".
+    </div>
+  </div>
+
+  <script>
+    const personas = [
+      {
+        id: "khalid",
+        name: "خالد – يتذكّر القوافل المسلحة",
+        icon: "🛡️",
+        description:
+          "نشأ في منطقة نزاع حيث كانت القيادة السريعة وغير المتوقَّعة تعني غالباً وجود مجموعات مسلحة أو خطر وشيك."
+      },
+      {
+        id: "grace",
+        name: "غريس – معتادة على الازدحام المروري",
+        icon: "🚇",
+        description:
+          "تقضي ساعات في الاختناقات المرورية كل أسبوع، ومعتادة على الطرق المزدحمة وأصوات الزمور والسائقين المنفعلين."
+      },
+      {
+        id: "lado",
+        name: "الضابط لادو – شرطة المرور",
+        icon: "👮",
+        description:
+          "تدرّب على رصد مخالفات المرور والسلوكيات التي قد تسبب الحوادث أو الإصابات."
+      },
+      {
+        id: "samira",
+        name: "سميرة – صاحبة متجر محلي",
+        icon: "🏪",
+        description:
+          "تعيش في ثقافة يُنظر فيها أحياناً إلى القيادة الجريئة والواثقة على أنها علامة قوة أو مكانة."
+      }
+    ];
+
+    const interpretations = [
+      {
+        id: "i1",
+        text: "هذا يشبه أسلوب الترهيب؛ شخص يحاول أن يُظهر قوّته وسيطرته على الآخرين في الطريق.",
+        icon: "⚠️",
+        correctPerson: "khalid"
+      },
+      {
+        id: "i2",
+        text: "يذكّرني بمشاهد مرور مركبات مسلّحة عبر المدينة بسرعة كبيرة. جسمي يتشنّج وأبدأ أبحث عن مخارج للهروب.",
+        icon: "💥",
+        correctPerson: "khalid"
+      },
+      {
+        id: "i3",
+        text: "سلوك مزعج وغير مهذّب، لكن بصراحة هذا هو الزحام اليومي هنا. أكثر ما يقلقني هو أن أتأخر.",
+        icon: "⌛",
+        correctPerson: "grace"
+      },
+      {
+        id: "i4",
+        text: "الناس يقودون بهذه الطريقة طوال الوقت في المدينة. لو تفاعلت مع كل حالة كهذه فلن أصل لأي مكان.",
+        icon: "😒",
+        correctPerson: "grace"
+      },
+      {
+        id: "i5",
+        text: "هذه قيادة خطرة تزيد بوضوح احتمال وقوع حادث. أفكر في المخالفات وإجراءات تطبيق القانون.",
+        icon: "📋",
+        correctPerson: "lado"
+      },
+      {
+        id: "i6",
+        text: "قطع الطريق من دون إشارة والتعرّج بسرعة بين السيارات مخالفات واضحة لقانون السير.",
+        icon: "⚖️",
+        correctPerson: "lado"
+      },
+      {
+        id: "i7",
+        text: "بصراحة، بعض الناس هنا قد يقولون إن هذا السائق ماهر. يعرف كيف يتحرّك بسرعة ويتحكّم بالطريق.",
+        icon: "🏁",
+        correctPerson: "samira"
+      },
+      {
+        id: "i8",
+        text: "قد يصف بعض الأصدقاء هذا النوع من القيادة بأنّه قيادة واثقة، خاصة إذا كان الوصول بسرعة يُرى كعلامة نجاح.",
+        icon: "🌟",
+        correctPerson: "samira"
+      }
+    ];
+
+    const startZone = document.getElementById("start-zone");
+    const personGrid = document.getElementById("person-grid");
+    const resultEl = document.getElementById("result");
+    let currentDraggedCard = null;
+
+    function createCard(item) {
+      const card = document.createElement("div");
+      card.className = "card";
+      card.draggable = true;
+      card.id = item.id;
+      card.dataset.interpretationId = item.id;
+
+      const iconEl = document.createElement("div");
+      iconEl.className = "card-icon";
+      iconEl.textContent = item.icon;
+
+      const textEl = document.createElement("div");
+      textEl.className = "card-text";
+      textEl.textContent = item.text;
+
+      card.appendChild(textEl);
+      card.appendChild(iconEl);
+
+      card.addEventListener("dragstart", (e) => {
+        currentDraggedCard = card;
+        card.classList.add("dragging");
+        e.dataTransfer.effectAllowed = "move";
+      });
+
+      card.addEventListener("dragend", () => {
+        currentDraggedCard = null;
+        card.classList.remove("dragging");
+      });
+
+      return card;
+    }
+
+    function createPersonColumn(person) {
+      const wrapper = document.createElement("div");
+      wrapper.className = "person";
+      wrapper.dataset.personId = person.id;
+
+      const header = document.createElement("div");
+      header.className = "person-header";
+
+      const iconEl = document.createElement("div");
+      iconEl.className = "person-icon";
+      iconEl.textContent = person.icon;
+
+      const nameEl = document.createElement("div");
+      nameEl.className = "person-name";
+      nameEl.textContent = person.name;
+
+      header.appendChild(nameEl);
+      header.appendChild(iconEl);
+
+      const descEl = document.createElement("div");
+      descEl.className = "person-desc";
+      descEl.textContent = person.description;
+
+      const dropzone = document.createElement("div");
+      dropzone.className = "person-dropzone";
+      dropzone.dataset.personId = person.id;
+
+      addDropzoneHandlers(dropzone);
+
+      wrapper.appendChild(header);
+      wrapper.appendChild(descEl);
+      wrapper.appendChild(dropzone);
+
+      return wrapper;
+    }
+
+    function addDropzoneHandlers(zone) {
+      zone.addEventListener("dragover", (e) => {
+        if (!currentDraggedCard) return;
+        e.preventDefault();
+        zone.classList.add("over");
+        e.dataTransfer.dropEffect = "move";
+      });
+
+      zone.addEventListener("dragleave", () => {
+        zone.classList.remove("over");
+      });
+
+      zone.addEventListener("drop", (e) => {
+        e.preventDefault();
+        zone.classList.remove("over");
+        if (!currentDraggedCard) return;
+        zone.appendChild(currentDraggedCard);
+        clearFeedback();
+      });
+    }
+
+    function buildInterface() {
+      startZone.innerHTML = "";
+      interpretations.forEach((it) => {
+        const card = createCard(it);
+        startZone.appendChild(card);
+      });
+
+      addDropzoneHandlers(startZone);
+
+      personGrid.innerHTML = "";
+      personas.forEach((p) => {
+        const col = createPersonColumn(p);
+        personGrid.appendChild(col);
+      });
+    }
+
+    function clearFeedback() {
+      resultEl.textContent = "";
+      document.querySelectorAll(".card").forEach((card) => {
+        card.classList.remove("correct", "incorrect");
+      });
+    }
+
+    function checkAnswers() {
+      let correctCount = 0;
+      const total = interpretations.length;
+
+      clearFeedback();
+
+      interpretations.forEach((it) => {
+        const card = document.getElementById(it.id);
+        if (!card) return;
+
+        const parentDropzone = card.closest(".person-dropzone, #start-zone");
+        const parentPersonId = parentDropzone?.dataset?.personId || null;
+
+        if (!parentPersonId) {
+          card.classList.add("incorrect");
+          return;
+        }
+
+        if (parentPersonId === it.correctPerson) {
+          correctCount++;
+          card.classList.add("correct");
+        } else {
+          card.classList.add("incorrect");
+        }
+      });
+
+      resultEl.textContent =
+        "في حالة المطابقة المقترحة هنا، هناك " +
+        correctCount +
+        " بطاقة من أصل " +
+        total +
+        " متوافقة مع منظور الشخص المقترح. تذكّر أن ردود فعل الناس في الواقع قد تتداخل أو تختلف.";
+    }
+
+    function resetGame() {
+      clearFeedback();
+      interpretations.forEach((it) => {
+        const card = document.getElementById(it.id);
+        if (card) startZone.appendChild(card);
+      });
+    }
+
+    function showAnswers() {
+      clearFeedback();
+
+      interpretations.forEach((it) => {
+        const card = document.getElementById(it.id);
+        if (!card) return;
+        const correctZone = document.querySelector(
+          '.person-dropzone[data-person-id="' + it.correctPerson + '"]'
+        );
+        if (correctZone) {
+          correctZone.appendChild(card);
+          card.classList.add("correct");
+        }
+      });
+
+      resultEl.textContent =
+        "هذه إحدى الطرق الممكنة لمطابقة التفسيرات مع تجارب كل شخص وسياقه.";
+    }
+
+    document.getElementById("check-btn").addEventListener("click", checkAnswers);
+    document.getElementById("reset-btn").addEventListener("click", resetGame);
+    document.getElementById("show-btn").addEventListener("click", showAnswers);
+
+    buildInterface();
+  </script>
+</body>
+</html>
